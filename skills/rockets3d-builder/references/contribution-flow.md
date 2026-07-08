@@ -1,6 +1,8 @@
 # Contribution Flow
 
-Use this when a user wants to share a local model or make it part of Rockets3D's built-in library.
+Use this only when a user explicitly wants to share a local model, make it part
+of Rockets3D's built-in library, or open a PR for the model. If the request only
+says to add or preview a model, use `local-model-flow.md` instead.
 
 ## Promotion checklist
 

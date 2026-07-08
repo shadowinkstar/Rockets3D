@@ -1,6 +1,7 @@
 import type { RocketVisualProfile } from '../types'
 import type { LocalRocketProfileModule } from './local-model-types'
 import type { RocketProfileComponent } from './primitives'
+import { LongMarch10B } from './profiles/longMarch10B'
 import { LongMarch12 } from './profiles/longMarch12'
 import { LongMarch12B } from './profiles/longMarch12B'
 import { legacyRocketProfiles } from './profiles/legacy'
@@ -36,6 +37,7 @@ export const rocketProfiles: Record<string, RocketProfileComponent> = {
   ...legacyRocketProfiles,
   zhuque2: Zhuque2,
   zhuque3: Zhuque3,
+  longMarch10B: LongMarch10B,
   longMarch12: LongMarch12,
   longMarch12B: LongMarch12B,
   ...collectLocalProfiles(),

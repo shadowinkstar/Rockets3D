@@ -31,6 +31,7 @@ Rockets3D 是一个面向火箭发射爱好者、航天资料整理者和 3D 外
 - LandSpace Zhuque-3
 - CASC / 航天科技八院 Long March 12
 - CASC / 航天科技八院 Long March 12B
+- CALT / ChinaRocket Long March 10B
 
 这些模型不是工程 CAD，也不是官方三维资产。当前版本采用前端程序化建模：用公开参数约束高度、直径、级数和主要构件位置，再结合公开照片和说明资料整理外观特征。
 
