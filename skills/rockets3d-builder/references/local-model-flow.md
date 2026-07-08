@@ -1,11 +1,16 @@
 # Local Model Flow
 
-Use this for user-generated, private, experimental, fictional, or not-yet-reviewed rockets.
+Use this by default for any request to add, generate, draft, preview, or inspect
+a rocket model. This includes real rockets unless the user explicitly asks to
+make the model built-in, contribute it upstream, or prepare a PR.
 
 ## Rules
 
 - Write local models under `src/local-models/<model-id>/`.
 - Keep the directory ignored by git. Do not stage or commit local model files.
+- Do not edit `src/data/rockets.ts`, `src/rocket-model/profiles/**`,
+  `src/rocket-model/profile-registry.tsx`, `src/types.ts`, or README model lists
+  for ordinary model-add requests.
 - Prefer TS/TSX over JSON so the model can use types, constants, and custom geometry.
 - Use `model.ts` for metadata and `profile.tsx` for high-fidelity geometry.
 - If the user does not need a custom shape yet, omit `profile.tsx`; Rockets3D will render a generic fallback from stats.

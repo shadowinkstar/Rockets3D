@@ -9,15 +9,22 @@ Use this skill to work on the Rockets3D repository as an agent-operated rocket m
 
 ## Choose the workflow
 
+- Default to `references/local-model-flow.md` for any request to add, generate,
+  draft, preview, or inspect a rocket model.
 - For a user's private or exploratory rocket model, read `references/local-model-flow.md`. Write only under ignored local model paths.
 - For project capabilities or UI behavior, read `references/feature-pr-flow.md`. Treat the work as source changes that require validation and a PR.
-- For a user who wants to share a model with the project, read `references/contribution-flow.md`. Promote the local model only after validation.
+- For a user who explicitly wants to share a model with the project, add it to
+  the built-in library, or prepare a PR for the model, read
+  `references/contribution-flow.md`. Promote the local model only after
+  validation.
 - For model fields, TS/TSX profile contracts, source rules, and real-vs-concept labeling, read `references/model-contract.md`.
 - Before declaring work complete, read `references/validation.md` and run the relevant checks.
 
 ## Hard boundaries
 
 - Do not put ordinary generated user models into git-tracked source.
+- Do not put a model into git-tracked built-in sources unless the user explicitly
+  asks for an upstream contribution, built-in model, or PR.
 - Do not run `git add` for `src/local-models/**` or `.rockets3d-runs/**`.
 - Do not add a real rocket to the built-in library without public sources.
 - Do not present a fictional or speculative vehicle as a real rocket.

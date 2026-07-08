@@ -1178,4 +1178,109 @@ export const rockets: RocketDefinition[] = [
       },
     ],
   },
+  {
+    id: 'long-march-10b',
+    name: 'Long March 10B',
+    shortName: 'CZ-10B',
+    manufacturer: 'CALT / 中国长征火箭有限公司',
+    configuration: 'Two-stage partially reusable CZ-10 derivative with 5 m fairing',
+    visualProfile: 'longMarch10B',
+    defaultPartId: 'longmarch10b-core',
+    role: '长征十号系列的商业货运构型，面向卫星互联网星座等中大型近地轨道发射任务。',
+    description:
+      '模型按公开资料中的长整流罩约 69.67 米总高和 5 米级箭体直径建立，表现无助推器两级构型、一级 7 台 YF-100K、二级 YF-219 甲烷发动机、栅格舵以及网系回收挂钩。',
+    status: '研制中 / 首飞计划待确认（公开资料指向 2026 年）',
+    stats: {
+      heightM: 69.67,
+      diameterM: 5,
+      serialStages: 2,
+      stageConfiguration: '一级可回收 + 二级甲烷级（无助推器）',
+      payloadLeoKg: 16000,
+      propellant: '一级液氧 / 煤油；二级液氧 / 甲烷',
+      engines: '7 x YF-100K (一级) + 1 x YF-219 (二级)',
+    },
+    parts: [
+      {
+        id: 'longmarch10b-core',
+        label: '可回收一级',
+        category: 'stage',
+        description:
+          '一级继承长征十号甲的 5 米级单芯级构型，承担起飞主推力，并保留返回段气动控制与网系回收硬件。',
+        facts: ['5 米级箭体直径', '7 台 YF-100K 液氧煤油发动机', '无侧挂助推器的单芯级起飞构型'],
+      },
+      {
+        id: 'longmarch10b-interstage',
+        label: '级间段',
+        category: 'structure',
+        description:
+          '级间段连接可回收一级和二级，模型用深色环带强调两级分界与分离位置。',
+        facts: ['位于一级顶部', '承接二级甲烷级', '分解视图中可识别一二级分界'],
+      },
+      {
+        id: 'longmarch10b-second-stage',
+        label: '二级甲烷级',
+        category: 'stage',
+        description:
+          '二级使用液氧甲烷动力，用于把星座载荷送入目标轨道，是长征十号乙区别于长征十号甲的重要变化。',
+        facts: ['1 台 YF-219 发动机', '液氧/甲烷推进', '公开资料称二级相对长征十号甲换用更强上级'],
+      },
+      {
+        id: 'longmarch10b-fairing',
+        label: '5 米级整流罩',
+        category: 'payload',
+        description:
+          '整流罩保护卫星互联网等商业载荷，当前模型采用长整流罩外形以匹配约 69.67 米总高。',
+        facts: ['5 米级整流罩', '长整流罩构型约 69.67 米全箭高度', '面向星座组网载荷'],
+      },
+      {
+        id: 'longmarch10b-gridfins',
+        label: '栅格舵',
+        category: 'aero',
+        description:
+          '栅格舵用于一级返回阶段气动控制，是长征十号系列可重复使用路线的关键外观特征。',
+        facts: ['位于一级上段', '返回段姿态控制部件', '模型以四向深色面板近似'],
+      },
+      {
+        id: 'longmarch10b-recovery-hooks',
+        label: '网系回收挂钩',
+        category: 'recovery',
+        description:
+          '公开资料描述长征十号乙沿用网系回收方案，一级下降末段通过挂钩与海上回收平台绳网配合。',
+        facts: ['区别于着陆腿式回收', '与领航者号海上回收平台方案相关', '模型用一级上段小型外置挂钩表示'],
+      },
+      {
+        id: 'longmarch10b-livery',
+        label: '中国红涂装带',
+        category: 'surface',
+        description:
+          '中国红纵向装饰带延续长征系列识别度，也便于在结构视图与涂装视图之间对照。',
+        facts: ['长征系列视觉识别', '沿一级箭体纵向布置', '可切换涂装/结构视图'],
+      },
+      {
+        id: 'longmarch10b-engines',
+        label: 'YF-100K 发动机群',
+        category: 'propulsion',
+        description:
+          '底部七台 YF-100K 按一中六外布局展示，表现长征十号系列 5 米级单芯级的起飞动力结构。',
+        facts: ['7 台一级发动机', '液氧煤油推进', '底部可旋转检查喷管阵列'],
+      },
+    ],
+    sources: [
+      {
+        label: 'Wikipedia Long March 10B',
+        note: 'CZ-10B 两级、5 m 直径、7 台 YF-100K、YF-219 与 16 t LEO 公开汇总',
+        url: 'https://en.wikipedia.org/wiki/Long_March_10B',
+      },
+      {
+        label: 'Wikipedia 长征十号乙',
+        note: '长征十号乙设计、5 m 整流罩、网系回收和首飞计划公开汇总',
+        url: 'https://zh.wikipedia.org/wiki/%E9%95%BF%E5%BE%81%E5%8D%81%E5%8F%B7%E4%B9%99%E8%BF%90%E8%BD%BD%E7%81%AB%E7%AE%AD',
+      },
+      {
+        label: 'Wikipedia 长征十号系列',
+        note: '系列参数表中的 69.67 m 长整流罩、5 m 直径和 16 t LEO 数据',
+        url: 'https://zh.wikipedia.org/wiki/%E9%95%B7%E5%BE%81%E5%8D%81%E8%99%9F%E7%B3%BB%E5%88%97%E7%81%AB%E7%AE%AD',
+      },
+    ],
+  },
 ]
