@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc -b && node scripts/build.mjs",
     "lint": "eslint .",
-    "preview": "node scripts/preview.mjs"
+    "preview": "node scripts/preview.mjs",
+    "rocket:check": "node scripts/check-rockets.mjs",
+    "qa": "npm run lint && npm run rocket:check && npm run build"
   },
   "dependencies": {
     "@react-three/drei": "^10.7.7",

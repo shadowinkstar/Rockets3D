@@ -23,11 +23,14 @@ const lineupDisplayNames: Record<string, string> = {
   'long-march-5': '长征五号',
   'long-march-5b': '长五B',
   'long-march-7': '长征七号',
+  'long-march-12': '长征十二号',
+  'long-march-12b': '长十二B',
   'new-glenn': 'New Glenn',
   'sls-block-1': 'SLS',
   starship: 'Starship',
   'vulcan-vc6': 'Vulcan VC6',
   'zhuque-2': '朱雀二号',
+  'zhuque-3': '朱雀三号',
 }
 
 interface RocketSceneProps {
@@ -263,7 +266,7 @@ function LineupLabel({
         className={`lineup-label ${isSelected ? 'is-selected' : ''}`}
         title={rocket.name}
       >
-        <strong>{lineupDisplayNames[rocket.id] ?? rocket.name}</strong>
+        <strong>{rocket.shortName ?? lineupDisplayNames[rocket.id] ?? rocket.name}</strong>
         <span>{rocket.stats.heightM} m</span>
       </div>
     </Html>

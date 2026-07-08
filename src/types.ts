@@ -1,4 +1,4 @@
-export type RocketId =
+export type BuiltInRocketId =
   | 'falcon-9'
   | 'starship'
   | 'electron'
@@ -11,10 +11,15 @@ export type RocketId =
   | 'long-march-7'
   | 'long-march-2f'
   | 'zhuque-2'
+  | 'zhuque-3'
+  | 'long-march-12'
+  | 'long-march-12b'
+
+export type RocketId = BuiltInRocketId | (string & {})
 
 export type PartId = string
 
-export type RocketVisualProfile =
+export type BuiltInRocketVisualProfile =
   | 'falcon9'
   | 'starship'
   | 'electron'
@@ -27,6 +32,16 @@ export type RocketVisualProfile =
   | 'longMarch7'
   | 'longMarch2F'
   | 'zhuque2'
+  | 'zhuque3'
+  | 'longMarch12'
+  | 'longMarch12B'
+
+export type RocketVisualProfile = BuiltInRocketVisualProfile | (string & {})
+
+export type RocketModelOrigin =
+  | 'built-in'
+  | 'local-generated'
+  | 'community-candidate'
 
 export type SceneMode = 'inspect' | 'lineup'
 
@@ -61,8 +76,10 @@ export interface RocketDefinition {
   id: RocketId
   manufacturer: string
   name: string
+  origin?: RocketModelOrigin
   parts: RocketPart[]
   role: string
+  shortName?: string
   sources: RocketSource[]
   stats: RocketStats
   status: string

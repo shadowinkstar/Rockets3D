@@ -28,6 +28,9 @@ Rockets3D 是一个面向火箭发射爱好者、航天资料整理者和 3D 外
 - CASC / CALT Long March 7
 - CASC / CALT Long March 2F
 - LandSpace Zhuque-2
+- LandSpace Zhuque-3
+- CASC / 航天科技八院 Long March 12
+- CASC / 航天科技八院 Long March 12B
 
 这些模型不是工程 CAD，也不是官方三维资产。当前版本采用前端程序化建模：用公开参数约束高度、直径、级数和主要构件位置，再结合公开照片和说明资料整理外观特征。
 
@@ -74,7 +77,10 @@ http://127.0.0.1:4173
 
 ```text
 src/data/rockets.ts              火箭参数、部件说明、资料来源
-src/components/RocketModel.tsx   程序化 3D 火箭几何
+src/data/rocketCatalog.ts        内置模型与本地模型合并入口
+src/rocket-model/                程序化 3D 火箭 primitives、profile registry 与内置 profile
+src/local-models/                本地用户模型目录，默认被 git 忽略
+src/components/RocketModel.tsx   3D 火箭 profile 渲染入口
 src/components/RocketScene.tsx   Three.js 场景、相机、尺寸标注、比例队列
 src/App.tsx                      应用状态、模型库、右侧检查面板
 src/App.css                      页面布局与视觉样式
@@ -82,14 +88,18 @@ public/manifest.webmanifest      PWA 元数据
 public/sw.js                     清理旧缓存的 service worker
 scripts/build.mjs                时间戳构建脚本
 scripts/preview.mjs              最新构建预览脚本
+scripts/check-rockets.mjs        模型数据、部件和 profile 注册校验
+skills/rockets3d-builder/        供 agent 使用的 Rockets3D 技能说明
 ```
 
 ## 模型扩展方式
 
-1. 在 `src/data/rockets.ts` 增加火箭条目、参数和部件说明。
-2. 在 `src/components/RocketModel.tsx` 增加对应的程序化几何组件。
-3. 将 `visualProfile` 绑定到新增组件。
-4. 跑 `npm run lint` 和 `npm run build` 检查类型、构建和运行产物。
+Rockets3D 现在区分两类扩展：
+
+1. 本地用户模型：写入 `src/local-models/<model-id>/model.ts`，需要高表现几何时增加 `profile.tsx`。该目录默认不进入 git，适合 agent 帮用户快速创建、试验和预览模型。
+2. 内置模型或项目功能：修改 `src/data/rockets.ts`、`src/rocket-model/` 或 UI 源码，必须通过校验后走 PR 流程。
+
+使用 agent 时，优先读取 `skills/rockets3d-builder/SKILL.md`。该 skill 会把“生成本地模型”“贡献模型”“修改项目功能”三种场景分开处理。
 
 后续如果引入 GLB/glTF、贴图或扫描重建模型，可以把程序化模型作为快速预览和比例参考，把外部模型作为高精度展示层。
 
@@ -99,7 +109,14 @@ scripts/preview.mjs              最新构建预览脚本
 
 ```bash
 npm run lint
+npm run rocket:check
 npm run build
+```
+
+完整本地门禁：
+
+```bash
+npm run qa
 ```
 
 并使用 Chrome/Playwright 检查了生产预览页面、控制台错误、比例队列标签、SLS 顶部构型、Falcon 9 与 New Glenn 着陆腿等关键视图。

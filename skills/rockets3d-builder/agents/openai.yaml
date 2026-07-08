@@ -1,0 +1,4 @@
+interface:
+  display_name: "Rockets3D Builder"
+  short_description: "创建、验证和贡献 Rockets3D 火箭模型"
+  default_prompt: "Use $rockets3d-builder to create a local TSX rocket model in Rockets3D."
