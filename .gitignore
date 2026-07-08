@@ -11,6 +11,8 @@ node_modules
 dist
 dist-ssr
 .rocket-build
+.rockets3d-runs
+src/local-models
 build
 *.local
 

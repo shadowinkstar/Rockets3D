@@ -930,4 +930,252 @@ export const rockets: RocketDefinition[] = [
       },
     ],
   },
+  {
+    id: 'zhuque-3',
+    name: 'Zhuque-3',
+    manufacturer: 'LandSpace / 蓝箭航天',
+    configuration: 'Two-stage reusable methalox with grid fins and landing legs',
+    visualProfile: 'zhuque3',
+    defaultPartId: 'zhuque3-first-stage',
+    role: '可复用两级液氧甲烷中型运载火箭，对标 Falcon 9，面向大规模星座组网与商业发射。',
+    description:
+      '模型按 4.5 米直径和约 66 米全箭高度建立，重点表现一级可回收构型：栅格翼、折叠着陆腿、9 台 TQ-12B 甲烷发动机，以及白色箭体加蓝色品牌涂装。',
+    status: '首飞前测试阶段（2025 年底完成关键测试）',
+    stats: {
+      heightM: 66,
+      diameterM: 4.5,
+      serialStages: 2,
+      stageConfiguration: '一级可回收 + 二级',
+      payloadLeoKg: 18500,
+      propellant: '液氧 / 液态甲烷',
+      engines: '9 x TQ-12B (一级) + 1 x TQ-12B 真空版 (二级)',
+    },
+    parts: [
+      {
+        id: 'zhuque3-first-stage',
+        label: '一级箭体',
+        category: 'stage',
+        description:
+          '一级是可回收主体，承担起飞主推力并带有着陆腿、栅格翼，设计可重复使用至少 20 次。',
+        facts: ['9 台 TQ-12B 甲烷发动机', '4.5 米箭体直径', '一级设计可回收复用 20 次以上'],
+      },
+      {
+        id: 'zhuque3-gridfins',
+        label: '栅格翼',
+        category: 'aero',
+        description:
+          '四片栅格翼位于一级顶部附近，用于一级返回再入与着陆前的气动控制，是可复用构型的关键标志。',
+        facts: ['位于一级上部', '回收任务特征部件', '可在分解模式单独观察'],
+      },
+      {
+        id: 'zhuque3-landinglegs',
+        label: '着陆腿',
+        category: 'recovery',
+        description:
+          '四条着陆腿以发射时收拢状态贴附在一级下段外壁，落地前展开支撑一级垂直回收。',
+        facts: ['发射构型为收拢贴附状态', '长条腿罩沿一级外壁布置', '脚垫折叠在发动机裙段附近'],
+      },
+      {
+        id: 'zhuque3-second-stage',
+        label: '二级',
+        category: 'stage',
+        description:
+          '二级由单台真空版 TQ-12B 发动机推进，把载荷送入目标轨道，与一级同箭体直径。',
+        facts: ['单台真空级甲烷发动机', '与一级同 4.5 米直径', '上接级间段和整流罩'],
+      },
+      {
+        id: 'zhuque3-fairing',
+        label: '载荷整流罩',
+        category: 'payload',
+        description:
+          '标准整流罩外径大于芯级，规划 5.2 米级直径，两半壳结构包覆卫星载荷。',
+        facts: ['规划 5.2 米级整流罩', '两半壳结构', '单次可部署多颗卫星'],
+      },
+      {
+        id: 'zhuque3-engines',
+        label: 'TQ-12B 发动机群',
+        category: 'propulsion',
+        description:
+          '底部九台 TQ-12B 甲烷发动机按八外一内的布局展示，对标 Octaweb 构型。',
+        facts: ['9 台一级甲烷发动机', '液氧/液态甲烷推进', '底部可旋转检查喷管阵列'],
+      },
+    ],
+    sources: [
+      {
+        label: 'Wikipedia Zhuque-3',
+        note: '65.9–66.1 m 高度、4.5 m 直径、液氧甲烷两级构型',
+        url: 'https://en.wikipedia.org/wiki/Zhuque-3',
+      },
+      {
+        label: 'State Council Zhuque-3 overview',
+        note: '9 台 TQ-12B 发动机、4.5 m 直径、一级可重复使用 20 次',
+        url: 'https://english.www.gov.cn/news/202401/20/content_WS65ab1d34c6d0868f4e8e3510.html',
+      },
+      {
+        label: 'CGTN Zhuque-3 maiden flight tests',
+        note: '2025 年底首飞前关键测试进展报道',
+        url: 'https://news.cgtn.com/news/2025-10-21/China-s-Zhuque-3-reusable-rocket-completes-tests-before-maiden-flight-1HEbjd5jtlu/p.html',
+      },
+    ],
+  },
+  {
+    id: 'long-march-12',
+    name: 'Long March 12',
+    manufacturer: 'CASC / 航天科技八院',
+    configuration: 'Two-stage kerolox single-core (3.8 m)',
+    visualProfile: 'longMarch12',
+    defaultPartId: 'longmarch12-core',
+    role: '我国首型 3.8 米直径单芯级两级液体运载火箭，面向中低轨和太阳同步轨道任务。',
+    description:
+      '模型按 3.8 米芯级直径和约 62 米全箭高度建立，表现液氧煤油两级构型：一级 4 台 YF-100J、二级 2 台 YF-115，白色箭体加中国红装饰带。',
+    status: '现役（2024-11-30 首飞成功）',
+    stats: {
+      heightM: 62,
+      diameterM: 3.8,
+      serialStages: 2,
+      stageConfiguration: '两级单芯级',
+      payloadLeoKg: 12000,
+      propellant: '液氧 / 煤油',
+      engines: '4 x YF-100J (一级) + 2 x YF-115 (二级)',
+    },
+    parts: [
+      {
+        id: 'longmarch12-core',
+        label: '芯一级',
+        category: 'stage',
+        description:
+          '芯一级是 3.8 米直径单芯级主体，承担起飞主推力，使用 4 台泵后摆液氧煤油发动机 YF-100J。',
+        facts: ['3.8 米芯级直径', '4 台 YF-100J 液氧煤油发动机', '起飞质量约 430 吨'],
+      },
+      {
+        id: 'longmarch12-second-stage',
+        label: '芯二级',
+        category: 'stage',
+        description:
+          '芯二级使用 2 台 YF-115 液氧煤油发动机，与一级同轴同直径，负责轨道插入。',
+        facts: ['2 台 YF-115 发动机', '与一级同 3.8 米直径', '富氧分级燃烧循环'],
+      },
+      {
+        id: 'longmarch12-fairing',
+        label: '载荷整流罩',
+        category: 'payload',
+        description:
+          '标配 5.2 米和 4.2 米两种整流罩，模型使用较宽圆柱加锥顶表现典型卫星发射构型。',
+        facts: ['标配 5.2 m / 4.2 m 两种整流罩', '两半壳结构', '服务中大型卫星发射'],
+      },
+      {
+        id: 'longmarch12-livery',
+        label: '中国红涂装带',
+        category: 'surface',
+        description:
+          '中国红装饰带强化长征系列在公开发射照片中的识别度，也能在结构视图中关闭观察灰模。',
+        facts: ['长征系列品牌识别', '沿箭体纵向布置', '模型可切换涂装/结构视图'],
+      },
+      {
+        id: 'longmarch12-engines',
+        label: 'YF-100J 发动机群',
+        category: 'propulsion',
+        description:
+          '底部 4 台 YF-100J 液氧煤油发动机按四点布局展示，是长征十二号单芯级动力的关键特征。',
+        facts: ['4 台 YF-100J 发动机', '泵后摆液氧煤油', '单芯级无助推器构型'],
+      },
+    ],
+    sources: [
+      {
+        label: 'Wikipedia 长征十二号',
+        note: '约 62 m 高、3.8 m 直径、液氧煤油两级、首飞 2024-11-30',
+        url: 'https://zh.wikipedia.org/zh-cn/%E9%95%BF%E5%BE%81%E5%8D%81%E4%BA%8C%E5%8F%B7%E8%BF%90%E8%BD%BD%E7%81%AB%E7%AE%AD',
+      },
+      {
+        label: '国家航天局 长征十二号',
+        note: '4 台 YF-100J + 2 台 YF-115、起飞推力 5000 kN',
+        url: 'https://www.cnsa.gov.cn/n6758823/n6758838/c10478220/content.html',
+      },
+      {
+        label: '卫星百科 长征十二号',
+        note: 'LEO >12 吨、700 km SSO >6 吨运力数据',
+        url: 'https://sat.huijiwiki.com/wiki/%25E9%2595%25BF%25E5%25BE%2581%25E5%258D%2581%25E4%25BA%258C%25E5%258F%25B7',
+      },
+    ],
+  },
+  {
+    id: 'long-march-12b',
+    name: 'Long March 12B',
+    manufacturer: 'CASC / 航天科技八院',
+    configuration: 'Two-stage kerolox single-core (4.37 m)',
+    visualProfile: 'longMarch12B',
+    defaultPartId: 'longmarch12b-core',
+    role: '长征十二号系列的加大型号，4.37 米直径单芯级，LEO 运力达 20 吨级，面向大规模星座组网。',
+    description:
+      '模型按 4.37 米芯级直径和约 72 米全箭高度建立，表现全液氧煤油两级构型与更大的整流罩，是 CZ-12 系列运力最强的单芯级火箭。',
+    status: '现役（2026-06-01 首飞成功）',
+    stats: {
+      heightM: 72,
+      diameterM: 4.37,
+      serialStages: 2,
+      stageConfiguration: '两级单芯级（加大型）',
+      payloadLeoKg: 20000,
+      propellant: '液氧 / 煤油',
+      engines: 'YF-102R 系列 (一级) + 液氧煤油真空级 (二级)',
+    },
+    parts: [
+      {
+        id: 'longmarch12b-core',
+        label: '芯一级',
+        category: 'stage',
+        description:
+          '芯一级是 4.37 米直径加大型单芯级主体，承担起飞主推力，使用 YF-102R 系列液氧煤油发动机。',
+        facts: ['4.37 米芯级直径（CZ-12 系列最大）', 'YF-102R 系列液氧煤油发动机', 'LEO 运力 20 吨级'],
+      },
+      {
+        id: 'longmarch12b-second-stage',
+        label: '芯二级',
+        category: 'stage',
+        description:
+          '芯二级使用液氧煤油真空发动机，与一级同轴同直径，负责把载荷送入目标轨道。',
+        facts: ['液氧煤油真空级', '与一级同 4.37 米直径', '具备多轨道适应能力'],
+      },
+      {
+        id: 'longmarch12b-fairing',
+        label: '载荷整流罩',
+        category: 'payload',
+        description:
+          '大型整流罩包覆星座组网卫星载荷，模型使用加宽圆柱加锥顶表现大运力构型。',
+        facts: ['大直径整流罩', '服务千帆等星座组网', '单次部署多颗卫星'],
+      },
+      {
+        id: 'longmarch12b-livery',
+        label: '中国红涂装带',
+        category: 'surface',
+        description:
+          '中国红装饰带延续长征系列识别度，也能在结构视图中关闭观察灰模。',
+        facts: ['长征系列品牌识别', '沿箭体纵向布置', '模型可切换涂装/结构视图'],
+      },
+      {
+        id: 'longmarch12b-engines',
+        label: 'YF-102R 发动机群',
+        category: 'propulsion',
+        description:
+          '底部多台 YF-102R 系列液氧煤油发动机按环形布局展示，支撑 20 吨级 LEO 运力。',
+        facts: ['YF-102R 系列液氧煤油', '20 吨级 LEO 运力主力', '底部可旋转检查喷管'],
+      },
+    ],
+    sources: [
+      {
+        label: '新华网 长征十二号乙首飞',
+        note: '2026-06-01 首飞成功、4.37 m 直径、20 吨级 LEO',
+        url: 'https://www.news.cn/',
+      },
+      {
+        label: '科技日报 长征十二号乙',
+        note: '推动商业航天迈向效益最优、星座组网运力',
+        url: 'https://www.stdaily.com/',
+      },
+      {
+        label: '卫星百科 长征十二号系列',
+        note: 'CZ-12B 4.37 m 直径、约 72 m 高、两级构型',
+        url: 'https://sat.huijiwiki.com/wiki/%25E9%2595%25BF%25E5%25BE%2581%25E5%258D%2581%25E4%25BA%258C%25E5%258F%25B7%E7%2594%25B2',
+      },
+    ],
+  },
 ]

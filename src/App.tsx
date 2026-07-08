@@ -15,10 +15,15 @@ import {
 } from 'lucide-react'
 import { Suspense, lazy, useMemo, useState } from 'react'
 import './App.css'
-import { rockets } from './data/rockets'
+import { rockets } from './data/rocketCatalog'
 import type { PartId, SceneMode } from './types'
 
 const formatter = new Intl.NumberFormat('zh-CN')
+const originLabels = {
+  'built-in': '内置模型',
+  'community-candidate': '贡献候选',
+  'local-generated': '本地模型',
+} as const
 const RocketScene = lazy(() =>
   import('./components/RocketScene').then((module) => ({
     default: module.RocketScene,
@@ -32,6 +37,7 @@ function App() {
   const [sceneMode, setSceneMode] = useState<SceneMode>('inspect')
   const [exploded, setExploded] = useState(false)
   const [showLivery, setShowLivery] = useState(true)
+  const [isRocketListOpen, setIsRocketListOpen] = useState(false)
 
   const selectedRocket = useMemo(
     () => rockets.find((rocket) => rocket.id === selectedRocketId) ?? rockets[0],
@@ -41,6 +47,8 @@ function App() {
   const selectedPart = selectedPartId
     ? selectedRocket.parts.find((part) => part.id === selectedPartId)
     : null
+  const selectedOriginLabel =
+    originLabels[selectedRocket.origin ?? 'built-in'] ?? '内置模型'
 
   const handleRocketChange = (rocketId: string) => {
     const rocket = rockets.find((item) => item.id === rocketId)
@@ -119,7 +127,9 @@ function App() {
           </Suspense>
           <div className="scene-gradient" aria-hidden="true" />
           <div className="scene-readout">
-            <span>{selectedRocket.manufacturer}</span>
+            <span>
+              {selectedRocket.manufacturer} / {selectedOriginLabel}
+            </span>
             <strong>{selectedRocket.name}</strong>
             <small>{selectedRocket.configuration}</small>
           </div>
@@ -156,27 +166,50 @@ function App() {
 
       <aside className="inspector" aria-label="火箭资料与部件说明">
         <section className="rocket-switcher">
-          <div className="section-heading">
+          <button
+            aria-controls="rocket-list-panel"
+            aria-expanded={isRocketListOpen}
+            className="section-heading section-toggle"
+            type="button"
+            onClick={() => setIsRocketListOpen((value) => !value)}
+          >
             <Box size={18} />
-            <h2>模型库</h2>
-          </div>
-          <div className="rocket-list">
-            {rockets.map((rocket) => (
-              <button
-                className={rocket.id === selectedRocketId ? 'is-selected' : ''}
-                key={rocket.id}
-                type="button"
-                onClick={() => handleRocketChange(rocket.id)}
-              >
-                <span className="rocket-list-mark" />
-                <span>
-                  <strong>{rocket.name}</strong>
-                  <small>{rocket.manufacturer}</small>
-                </span>
-                <ChevronRight size={16} />
-              </button>
-            ))}
-          </div>
+            <span>
+              <span className="section-toggle-title">模型库</span>
+              <small>{selectedRocket.name}</small>
+            </span>
+            <span className="section-toggle-state">
+              {isRocketListOpen ? '收起' : '展开'}
+              <ChevronRight
+                className={isRocketListOpen ? 'is-open' : ''}
+                size={16}
+              />
+            </span>
+          </button>
+          {isRocketListOpen ? (
+            <div className="rocket-list" id="rocket-list-panel">
+              {rockets.map((rocket) => (
+                <button
+                  className={rocket.id === selectedRocketId ? 'is-selected' : ''}
+                  key={rocket.id}
+                  type="button"
+                  onClick={() => handleRocketChange(rocket.id)}
+                >
+                  <span className="rocket-list-mark" />
+                  <span>
+                    <strong>{rocket.name}</strong>
+                    <small>
+                      {rocket.manufacturer}
+                      {rocket.origin && rocket.origin !== 'built-in'
+                        ? ` / ${originLabels[rocket.origin]}`
+                        : ''}
+                    </small>
+                  </span>
+                  <ChevronRight size={16} />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </section>
 
         <section className="rocket-summary">
