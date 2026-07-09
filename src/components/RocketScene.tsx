@@ -9,7 +9,7 @@ import {
   useCursor,
 } from '@react-three/drei'
 import { Suspense, useEffect, useMemo, useRef, useState } from 'react'
-import { PCFShadowMap } from 'three'
+import { MOUSE, PCFShadowMap, TOUCH } from 'three'
 import type { PartId, RocketDefinition, SceneMode } from '../types'
 import { MODEL_SCALE, RocketModel } from './RocketModel'
 
@@ -47,9 +47,12 @@ interface RocketSceneProps {
   onSelectRocket: (rocketId: string) => void
 }
 
-function fitScale(rocket: RocketDefinition, mode: SceneMode) {
+function fitScale(rocket: RocketDefinition, mode: SceneMode, exploded = false) {
   if (mode === 'lineup') return 1
-  return 7.25 / (rocket.stats.heightM * MODEL_SCALE)
+
+  const height = rocket.stats.heightM * MODEL_SCALE
+  const explodedPadding = exploded ? 1.9 : 0
+  return 7.25 / (height + explodedPadding)
 }
 
 function formatPayload(payloadLeoKg?: number) {
@@ -227,7 +230,7 @@ function InspectScene({
   | 'onHoverPart'
   | 'onSelectPart'
 >) {
-  const scaleMultiplier = fitScale(selectedRocket, 'inspect')
+  const scaleMultiplier = fitScale(selectedRocket, 'inspect', exploded)
 
   return (
     <group>
@@ -282,6 +285,8 @@ function LineupScene({
   RocketSceneProps,
   'rockets' | 'selectedRocketId' | 'showLivery' | 'onSelectRocket'
 >) {
+  if (rockets.length === 0) return null
+
   const spacing = rockets.length > 10 ? 1.65 : rockets.length > 8 ? 1.85 : 2.25
   const start = -((rockets.length - 1) * spacing) / 2
   const maxHeight = Math.max(...rockets.map((rocket) => rocket.stats.heightM))
@@ -336,33 +341,71 @@ function LineupScene({
 }
 
 function CameraSetup({
+  exploded,
   mode,
   rocketCount,
 }: {
+  exploded: boolean
   mode: SceneMode
   rocketCount: number
 }) {
+  const isLineup = mode === 'lineup'
+  const isExplodedInspect = mode === 'inspect' && exploded
+  const canPan = isLineup || isExplodedInspect
   const lineupDistance = Math.max(22, 10 + rocketCount * 1.25)
-  const cameraPosition =
-    mode === 'lineup' ? [0, 4.8, lineupDistance] : [7.2, 4.2, 8.7]
-  const maxDistance = mode === 'lineup' ? Math.max(28, lineupDistance + 8) : 15
-  const minDistance = mode === 'lineup' ? 7 : 3.4
+  const cameraPosition = isLineup
+    ? [0, 4.8, lineupDistance]
+    : isExplodedInspect
+      ? [7.6, 4.8, 10.2]
+      : [7.2, 4.2, 8.7]
+  const maxDistance = isLineup
+    ? Math.max(28, lineupDistance + 8)
+    : isExplodedInspect
+      ? 18
+      : 15
+  const minDistance = isLineup ? 7 : isExplodedInspect ? 2.8 : 3.4
 
   return (
     <>
       <PerspectiveCamera
-        fov={mode === 'lineup' ? 38 : 34}
+        fov={isLineup ? 38 : 34}
         makeDefault
         position={cameraPosition as [number, number, number]}
       />
       <OrbitControls
         dampingFactor={0.07}
         enableDamping
-        enablePan={mode === 'lineup'}
+        enablePan={canPan}
+        enableRotate={!isLineup}
         maxDistance={maxDistance}
         maxPolarAngle={Math.PI * 0.86}
         minDistance={minDistance}
+        mouseButtons={
+          isLineup
+            ? {
+                LEFT: MOUSE.PAN,
+                MIDDLE: MOUSE.DOLLY,
+                RIGHT: MOUSE.PAN,
+              }
+            : isExplodedInspect
+              ? {
+                  LEFT: MOUSE.PAN,
+                  MIDDLE: MOUSE.DOLLY,
+                  RIGHT: MOUSE.ROTATE,
+                }
+            : {
+                LEFT: MOUSE.ROTATE,
+                MIDDLE: MOUSE.DOLLY,
+                RIGHT: MOUSE.PAN,
+              }
+        }
+        panSpeed={canPan ? 1.15 : 1}
+        screenSpacePanning={canPan}
         target={[0, 0, 0]}
+        touches={{
+          ONE: canPan ? TOUCH.PAN : TOUCH.ROTATE,
+          TWO: canPan ? TOUCH.DOLLY_PAN : TOUCH.DOLLY_ROTATE,
+        }}
       />
     </>
   )
@@ -370,9 +413,13 @@ function CameraSetup({
 
 function SceneContent(props: RocketSceneProps) {
   useCursor(Boolean(props.hoveredPartId))
+  const lineupKey = props.rockets.map((rocket) => rocket.id).join('|')
   const modeKey = useMemo(
-    () => `${props.sceneMode}-${props.selectedRocket.id}`,
-    [props.sceneMode, props.selectedRocket.id],
+    () =>
+      props.sceneMode === 'lineup'
+        ? `${props.sceneMode}-${lineupKey}`
+        : `${props.sceneMode}-${props.selectedRocket.id}-${props.exploded}`,
+    [lineupKey, props.exploded, props.sceneMode, props.selectedRocket.id],
   )
 
   return (
@@ -380,6 +427,7 @@ function SceneContent(props: RocketSceneProps) {
       <CanvasSizer />
       <CameraSetup
         key={modeKey}
+        exploded={props.exploded}
         mode={props.sceneMode}
         rocketCount={props.rockets.length}
       />

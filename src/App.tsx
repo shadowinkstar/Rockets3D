@@ -1,16 +1,22 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import {
+  ArrowDown,
+  ArrowUp,
   BadgeInfo,
   Box,
   ChevronRight,
   CircleDot,
   ExternalLink,
   Gauge,
+  GripVertical,
   Layers3,
+  ListChecks,
   Palette,
   Ruler,
   ScanSearch,
   Sparkles,
+  Square,
+  SquareCheck,
   XCircle,
 } from 'lucide-react'
 import { Suspense, lazy, useMemo, useState } from 'react'
@@ -38,10 +44,34 @@ function App() {
   const [exploded, setExploded] = useState(false)
   const [showLivery, setShowLivery] = useState(true)
   const [isRocketListOpen, setIsRocketListOpen] = useState(false)
+  const [comparisonRocketIds, setComparisonRocketIds] = useState<string[]>(() =>
+    rockets.map((rocket) => rocket.id),
+  )
 
   const selectedRocket = useMemo(
     () => rockets.find((rocket) => rocket.id === selectedRocketId) ?? rockets[0],
     [selectedRocketId],
+  )
+  const comparisonRockets = useMemo(
+    () =>
+      comparisonRocketIds
+        .map((rocketId) => rockets.find((rocket) => rocket.id === rocketId))
+        .filter((rocket): rocket is (typeof rockets)[number] => Boolean(rocket)),
+    [comparisonRocketIds],
+  )
+  const comparisonRocketIdSet = useMemo(
+    () => new Set(comparisonRocketIds),
+    [comparisonRocketIds],
+  )
+  const isAllCompared = comparisonRocketIds.length === rockets.length
+  const isOnlySelectedCompared =
+    comparisonRocketIds.length === 1 && comparisonRocketIds[0] === selectedRocketId
+  const rocketListItems = useMemo(
+    () => [
+      ...comparisonRockets,
+      ...rockets.filter((rocket) => !comparisonRocketIdSet.has(rocket.id)),
+    ],
+    [comparisonRocketIdSet, comparisonRockets],
   )
 
   const selectedPart = selectedPartId
@@ -50,14 +80,78 @@ function App() {
   const selectedOriginLabel =
     originLabels[selectedRocket.origin ?? 'built-in'] ?? '内置模型'
 
-  const handleRocketChange = (rocketId: string) => {
+  const handleRocketChange = (
+    rocketId: string,
+    nextSceneMode: SceneMode = 'inspect',
+  ) => {
     const rocket = rockets.find((item) => item.id === rocketId)
     if (!rocket) return
 
     setSelectedRocketId(rocket.id)
     setSelectedPartId(null)
     setHoveredPartId(null)
-    setSceneMode('inspect')
+    setSceneMode(nextSceneMode)
+  }
+
+  const handleSceneModeChange = (nextSceneMode: SceneMode) => {
+    if (
+      nextSceneMode === 'lineup' &&
+      !comparisonRocketIdSet.has(selectedRocketId)
+    ) {
+      const nextRocket = comparisonRockets[0]
+      if (nextRocket) {
+        setSelectedRocketId(nextRocket.id)
+        setSelectedPartId(null)
+        setHoveredPartId(null)
+      }
+    }
+
+    setSceneMode(nextSceneMode)
+  }
+
+  const handleComparisonToggle = (rocketId: string) => {
+    const isCompared = comparisonRocketIdSet.has(rocketId)
+    if (isCompared && comparisonRocketIds.length <= 1) return
+
+    const nextIds = isCompared
+      ? comparisonRocketIds.filter((id) => id !== rocketId)
+      : [...comparisonRocketIds, rocketId]
+
+    setComparisonRocketIds(nextIds)
+
+    if (sceneMode === 'lineup' && !nextIds.includes(selectedRocketId)) {
+      const nextRocketId = nextIds[0]
+      if (nextRocketId) {
+        setSelectedRocketId(nextRocketId)
+        setSelectedPartId(null)
+        setHoveredPartId(null)
+      }
+    }
+  }
+
+  const handleSelectAllComparisonRockets = () => {
+    setComparisonRocketIds(rockets.map((rocket) => rocket.id))
+  }
+
+  const handleKeepOnlySelectedRocket = () => {
+    setComparisonRocketIds([selectedRocketId])
+  }
+
+  const moveComparisonRocket = (rocketId: string, direction: -1 | 1) => {
+    const currentIndex = comparisonRocketIds.indexOf(rocketId)
+    const nextIndex = currentIndex + direction
+    if (
+      currentIndex < 0 ||
+      nextIndex < 0 ||
+      nextIndex >= comparisonRocketIds.length
+    ) {
+      return
+    }
+
+    const nextIds = [...comparisonRocketIds]
+    const [rocketToMove] = nextIds.splice(currentIndex, 1)
+    nextIds.splice(nextIndex, 0, rocketToMove)
+    setComparisonRocketIds(nextIds)
   }
 
   const topSpecs = [
@@ -87,7 +181,7 @@ function App() {
             <button
               className={sceneMode === 'inspect' ? 'is-active' : ''}
               type="button"
-              onClick={() => setSceneMode('inspect')}
+              onClick={() => handleSceneModeChange('inspect')}
             >
               <ScanSearch size={16} />
               单体检查
@@ -95,10 +189,10 @@ function App() {
             <button
               className={sceneMode === 'lineup' ? 'is-active' : ''}
               type="button"
-              onClick={() => setSceneMode('lineup')}
+              onClick={() => handleSceneModeChange('lineup')}
             >
               <Ruler size={16} />
-              比例队列
+              比例队列 · {comparisonRockets.length}
             </button>
           </div>
         </header>
@@ -114,7 +208,7 @@ function App() {
             <RocketScene
               exploded={exploded}
               hoveredPartId={hoveredPartId}
-              rockets={rockets}
+              rockets={comparisonRockets}
               sceneMode={sceneMode}
               selectedPartId={selectedPartId}
               selectedRocket={selectedRocket}
@@ -122,7 +216,12 @@ function App() {
               showLivery={showLivery}
               onHoverPart={setHoveredPartId}
               onSelectPart={setSelectedPartId}
-              onSelectRocket={handleRocketChange}
+              onSelectRocket={(rocketId) =>
+                handleRocketChange(
+                  rocketId,
+                  sceneMode === 'lineup' ? 'lineup' : 'inspect',
+                )
+              }
             />
           </Suspense>
           <div className="scene-gradient" aria-hidden="true" />
@@ -176,7 +275,9 @@ function App() {
             <Box size={18} />
             <span>
               <span className="section-toggle-title">模型库</span>
-              <small>{selectedRocket.name}</small>
+              <small>
+                {selectedRocket.name} / 对比 {comparisonRockets.length}
+              </small>
             </span>
             <span className="section-toggle-state">
               {isRocketListOpen ? '收起' : '展开'}
@@ -188,26 +289,121 @@ function App() {
           </button>
           {isRocketListOpen ? (
             <div className="rocket-list" id="rocket-list-panel">
-              {rockets.map((rocket) => (
+              <div className="rocket-list-toolbar">
+                <span>
+                  <ListChecks size={15} />
+                  对比队列
+                </span>
+                <small>
+                  {comparisonRockets.length} / {rockets.length}
+                </small>
+              </div>
+              <div className="rocket-list-bulk-actions">
                 <button
-                  className={rocket.id === selectedRocketId ? 'is-selected' : ''}
-                  key={rocket.id}
+                  aria-pressed={isAllCompared}
+                  disabled={isAllCompared}
                   type="button"
-                  onClick={() => handleRocketChange(rocket.id)}
+                  onClick={handleSelectAllComparisonRockets}
                 >
-                  <span className="rocket-list-mark" />
-                  <span>
-                    <strong>{rocket.name}</strong>
-                    <small>
-                      {rocket.manufacturer}
-                      {rocket.origin && rocket.origin !== 'built-in'
-                        ? ` / ${originLabels[rocket.origin]}`
-                        : ''}
-                    </small>
-                  </span>
-                  <ChevronRight size={16} />
+                  {isAllCompared ? <SquareCheck size={15} /> : <Square size={15} />}
+                  全选
                 </button>
-              ))}
+                <button
+                  disabled={isOnlySelectedCompared}
+                  type="button"
+                  onClick={handleKeepOnlySelectedRocket}
+                >
+                  <XCircle size={15} />
+                  只留当前
+                </button>
+              </div>
+              <div className="rocket-list-scroll">
+                {rocketListItems.map((rocket) => {
+                  const isCompared = comparisonRocketIdSet.has(rocket.id)
+                  const comparisonIndex = comparisonRocketIds.indexOf(rocket.id)
+                  const isOnlyComparedRocket =
+                    isCompared && comparisonRocketIds.length === 1
+
+                  return (
+                    <div
+                      className={`rocket-list-item ${
+                        rocket.id === selectedRocketId ? 'is-selected' : ''
+                      } ${isCompared ? 'is-compared' : ''}`.trim()}
+                      key={rocket.id}
+                    >
+                      <button
+                        className="rocket-select-button"
+                        type="button"
+                        onClick={() => handleRocketChange(rocket.id)}
+                      >
+                        <span className="rocket-list-mark" />
+                        <span>
+                          <strong>{rocket.name}</strong>
+                          <small>
+                            {rocket.manufacturer}
+                            {rocket.origin && rocket.origin !== 'built-in'
+                              ? ` / ${originLabels[rocket.origin]}`
+                              : ''}
+                          </small>
+                        </span>
+                        <ChevronRight size={16} />
+                      </button>
+                      <button
+                        aria-label={
+                          isCompared
+                            ? `从对比队列移除 ${rocket.name}`
+                            : `加入对比队列 ${rocket.name}`
+                        }
+                        aria-pressed={isCompared}
+                        className="comparison-toggle"
+                        disabled={isOnlyComparedRocket}
+                        title={isCompared ? '从对比队列移除' : '加入对比队列'}
+                        type="button"
+                        onClick={() => handleComparisonToggle(rocket.id)}
+                      >
+                        {isCompared ? (
+                          <SquareCheck size={16} />
+                        ) : (
+                          <Square size={16} />
+                        )}
+                      </button>
+                      <div
+                        aria-label={`${rocket.name} 对比顺序`}
+                        className="comparison-order-controls"
+                      >
+                        <span className="comparison-rank" aria-hidden="true">
+                          {isCompared ? (
+                            comparisonIndex + 1
+                          ) : (
+                            <GripVertical size={14} />
+                          )}
+                        </span>
+                        <button
+                          aria-label={`${rocket.name} 上移`}
+                          disabled={!isCompared || comparisonIndex === 0}
+                          title="上移"
+                          type="button"
+                          onClick={() => moveComparisonRocket(rocket.id, -1)}
+                        >
+                          <ArrowUp size={14} />
+                        </button>
+                        <button
+                          aria-label={`${rocket.name} 下移`}
+                          disabled={
+                            !isCompared ||
+                            comparisonIndex === comparisonRocketIds.length - 1
+                          }
+                          title="下移"
+                          type="button"
+                          onClick={() => moveComparisonRocket(rocket.id, 1)}
+                        >
+                          <ArrowDown size={14} />
+                        </button>
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
             </div>
           ) : null}
         </section>
