@@ -208,14 +208,18 @@ export function OgivePart({
 }) {
   const points = useMemo(() => {
     const curve: Vector2[] = []
-    const verticalSegments = 24
+    const verticalSegments = 36
 
     for (let index = 0; index <= verticalSegments; index += 1) {
       const progress = index / verticalSegments
-      const theta = progress * (Math.PI / 2)
-      const easedRadius = Math.max(0.018, Math.cos(theta) * radius)
-      const vertical = -height / 2 + Math.sin(theta) * height
-      curve.push(new Vector2(m(easedRadius), m(vertical)))
+      const taper = 1 - progress
+      // Keep the fairing predominantly conical. The shallow mid-body bow softens
+      // the profile without turning the whole upper section into a spherical cap.
+      const easedRadius = Math.max(
+        0.018,
+        radius * taper * (1 + 0.14 * Math.sin(Math.PI * progress)),
+      )
+      curve.push(new Vector2(m(easedRadius), m(-height / 2 + progress * height)))
     }
 
     curve.push(new Vector2(0, m(height / 2)))
@@ -272,6 +276,57 @@ export function SurfaceDecal({
       texture={texture}
     >
       <planeGeometry args={[m(width), m(height)]} />
+    </PartMesh>
+  )
+}
+
+export function CylindricalDecal({
+  angle,
+  center,
+  ctx,
+  height,
+  partId,
+  radius,
+  segments = 96,
+  texture,
+  thetaLength,
+}: {
+  angle: number
+  center: number
+  ctx: ModelContext
+  height: number
+  partId: PartId
+  radius: number
+  segments?: number
+  texture: Texture
+  thetaLength: number
+}) {
+  if (!ctx.showLivery) return null
+
+  return (
+    <PartMesh
+      alphaTest={0.04}
+      color="#ffffff"
+      ctx={ctx}
+      explodeOffset={axialOffset(ctx, partId, angle)}
+      metalness={0.02}
+      partId={partId}
+      position={[0, y(ctx, center), 0]}
+      roughness={0.5}
+      texture={texture}
+    >
+      <cylinderGeometry
+        args={[
+          m(radius),
+          m(radius),
+          m(height),
+          segments,
+          1,
+          true,
+          angle - thetaLength / 2,
+          thetaLength,
+        ]}
+      />
     </PartMesh>
   )
 }
