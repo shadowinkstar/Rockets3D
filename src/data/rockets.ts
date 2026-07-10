@@ -1188,16 +1188,16 @@ export const rockets: RocketDefinition[] = [
     defaultPartId: 'longmarch10b-core',
     role: '长征十号系列的商业货运构型，面向卫星互联网星座等中大型近地轨道发射任务。',
     description:
-      '模型按公开资料中的长整流罩约 69.67 米总高和 5 米级箭体直径建立，表现无助推器两级构型、一级 7 台 YF-100K、二级 YF-219 甲烷发动机、栅格舵以及网系回收挂钩。',
-    status: '研制中 / 首飞计划待确认（公开资料指向 2026 年）',
+      '模型按 2026 年 7 月 10 日首飞箭约 63 米总长和 5 米直径重建，表现两级串联构型、一级 7 台液氧煤油发动机、二级单台液氧甲烷发动机、栅格舵、网系回收挂钩，以及首飞箭实拍可见的“中国航天”标识与红山玉龙主题涂装。',
+    status: '2026-07-10 首飞成功 / 一级海上网系回收成功',
     stats: {
-      heightM: 69.67,
+      heightM: 63,
       diameterM: 5,
       serialStages: 2,
       stageConfiguration: '一级可回收 + 二级甲烷级（无助推器）',
       payloadLeoKg: 16000,
       propellant: '一级液氧 / 煤油；二级液氧 / 甲烷',
-      engines: '7 x YF-100K (一级) + 1 x YF-219 (二级)',
+      engines: '7 x YF-100K 系列 (一级) + 1 x YF-219 (二级)',
     },
     parts: [
       {
@@ -1206,7 +1206,7 @@ export const rockets: RocketDefinition[] = [
         category: 'stage',
         description:
           '一级继承长征十号甲的 5 米级单芯级构型，承担起飞主推力，并保留返回段气动控制与网系回收硬件。',
-        facts: ['5 米级箭体直径', '7 台 YF-100K 液氧煤油发动机', '无侧挂助推器的单芯级起飞构型'],
+        facts: ['5 米箭体直径', '7 台 YF-100K 系列液氧煤油发动机', '起飞约 150 秒后一级分离，约 8 分钟后完成网系捕获'],
       },
       {
         id: 'longmarch10b-interstage',
@@ -1221,16 +1221,16 @@ export const rockets: RocketDefinition[] = [
         label: '二级甲烷级',
         category: 'stage',
         description:
-          '二级使用液氧甲烷动力，用于把星座载荷送入目标轨道，是长征十号乙区别于长征十号甲的重要变化。',
-        facts: ['1 台 YF-219 发动机', '液氧/甲烷推进', '公开资料称二级相对长征十号甲换用更强上级'],
+          '二级使用单台液氧甲烷发动机，首飞中完成主飞行、滑行调姿和二次点火，将卫星精确送入预定轨道。',
+        facts: ['1 台 YF-219 发动机', '液氧/甲烷推进', '首飞验证甲烷自生增压与高空多次点火'],
       },
       {
         id: 'longmarch10b-fairing',
         label: '5 米级整流罩',
         category: 'payload',
         description:
-          '整流罩保护卫星互联网等商业载荷，当前模型采用长整流罩外形以匹配约 69.67 米总高。',
-        facts: ['5 米级整流罩', '长整流罩构型约 69.67 米全箭高度', '面向星座组网载荷'],
+          '整流罩保护卫星互联网等商业载荷，模型以首飞箭约 63 米总长为约束，并用连续卵形曲线还原更圆润的头部轮廓。',
+        facts: ['5 米级整流罩', '首飞箭全箭长度约 63 米', '面向星座组网和大型商业卫星'],
       },
       {
         id: 'longmarch10b-gridfins',
@@ -1245,16 +1245,16 @@ export const rockets: RocketDefinition[] = [
         label: '网系回收挂钩',
         category: 'recovery',
         description:
-          '公开资料描述长征十号乙沿用网系回收方案，一级下降末段通过挂钩与海上回收平台绳网配合。',
-        facts: ['区别于着陆腿式回收', '与领航者号海上回收平台方案相关', '模型用一级上段小型外置挂钩表示'],
+          '一级下降末段通过挂钩与“领航者”号海上平台的四根井字形绳索配合，首飞任务已完成全球首次运载火箭网系回收。',
+        facts: ['无着陆腿的网系捕获路线', '首飞约 8 分钟后完成捕获', '我国首次成功实施运载火箭一级可控回收'],
       },
       {
         id: 'longmarch10b-livery',
-        label: '中国红涂装带',
+        label: '首飞箭主题涂装',
         category: 'surface',
         description:
-          '中国红纵向装饰带延续长征系列识别度，也便于在结构视图与涂装视图之间对照。',
-        facts: ['长征系列视觉识别', '沿一级箭体纵向布置', '可切换涂装/结构视图'],
+          '首飞箭以白色箭体为底，加入中国国旗、“中国航天”识别标志、红色纵向装饰和红山文化 C 形玉龙主题图形。',
+        facts: ['首飞箭实拍涂装参考', '红山玉龙主题图形位于二级', '可切换涂装/结构视图'],
       },
       {
         id: 'longmarch10b-engines',
@@ -1267,19 +1267,19 @@ export const rockets: RocketDefinition[] = [
     ],
     sources: [
       {
-        label: 'Wikipedia Long March 10B',
-        note: 'CZ-10B 两级、5 m 直径、7 台 YF-100K、YF-219 与 16 t LEO 公开汇总',
-        url: 'https://en.wikipedia.org/wiki/Long_March_10B',
+        label: '央视新闻：长征十号乙首飞任务圆满成功',
+        note: '首飞时间、入轨与网系回收结果，以及 63 m、760 t、890 t 和 16 t LEO 数据',
+        url: 'https://www.xhby.net/content/s6a507fb3e4b0b98c2df2ce82.html',
       },
       {
-        label: 'Wikipedia 长征十号乙',
-        note: '长征十号乙设计、5 m 整流罩、网系回收和首飞计划公开汇总',
-        url: 'https://zh.wikipedia.org/wiki/%E9%95%BF%E5%BE%81%E5%8D%81%E5%8F%B7%E4%B9%99%E8%BF%90%E8%BD%BD%E7%81%AB%E7%AE%AD',
+        label: '环球时报：长征十号乙首飞与回收技术详解',
+        note: '首飞箭构型、动力、飞行过程、约 8 分钟网系捕获与后续复用计划',
+        url: 'https://www.globaltimes.cn/page/202607/1365624.shtml',
       },
       {
-        label: 'Wikipedia 长征十号系列',
-        note: '系列参数表中的 69.67 m 长整流罩、5 m 直径和 16 t LEO 数据',
-        url: 'https://zh.wikipedia.org/wiki/%E9%95%B7%E5%BE%81%E5%8D%81%E8%99%9F%E7%B3%BB%E5%88%97%E7%81%AB%E7%AE%AD',
+        label: '中国航天科技集团：长征十号系列首次海上回收侧记',
+        note: '此前低空验证、栅格舵与挂索机构以及海上网系回收技术路线',
+        url: 'https://www.spacechina.com/n25/n2014789/n2014809/c4544561/content.html',
       },
     ],
   },
