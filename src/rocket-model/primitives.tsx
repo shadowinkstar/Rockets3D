@@ -1,7 +1,7 @@
 import type { ThreeEvent } from '@react-three/fiber'
 /* eslint-disable react-refresh/only-export-components */
 import { type ReactNode, useMemo } from 'react'
-import { DoubleSide, Shape, type Side } from 'three'
+import { DoubleSide, Shape, type Side, type Texture, Vector2 } from 'three'
 import type { PartId, RocketDefinition } from '../types'
 
 export const MODEL_SCALE = 0.065
@@ -26,6 +26,7 @@ export interface ModelContext extends RocketModelProps {
 }
 
 interface PartMeshProps {
+  alphaTest?: number
   children: ReactNode
   color: string
   ctx: ModelContext
@@ -40,6 +41,7 @@ interface PartMeshProps {
   rotation?: Vec3
   scale?: Vec3
   side?: Side
+  texture?: Texture
 }
 
 export const white = '#f4f2e8'
@@ -111,6 +113,7 @@ function axialOffset(ctx: ModelContext, partId: PartId, radialAngle?: number): V
 }
 
 export function PartMesh({
+  alphaTest = 0,
   children,
   color,
   ctx,
@@ -125,6 +128,7 @@ export function PartMesh({
   rotation = [0, 0, 0],
   scale = [1, 1, 1],
   side,
+  texture,
 }: PartMeshProps) {
   const isSelected = ctx.selectedPartId === partId
   const isHovered = ctx.hoveredPartId === partId
@@ -169,6 +173,7 @@ export function PartMesh({
     >
       {children}
       <meshStandardMaterial
+        alphaTest={alphaTest}
         color={resolvedColor}
         depthTest={depthTest}
         emissive={isActive ? '#4affaf' : emissive ?? '#000000'}
@@ -177,9 +182,152 @@ export function PartMesh({
         opacity={resolvedOpacity}
         roughness={roughness}
         side={side}
+        map={texture}
         transparent={resolvedOpacity < 0.99}
       />
     </mesh>
+  )
+}
+
+export function OgivePart({
+  center,
+  color,
+  ctx,
+  height,
+  partId,
+  radius,
+  segments = 96,
+}: {
+  center: number
+  color: string
+  ctx: ModelContext
+  height: number
+  partId: PartId
+  radius: number
+  segments?: number
+}) {
+  const points = useMemo(() => {
+    const curve: Vector2[] = []
+    const verticalSegments = 36
+
+    for (let index = 0; index <= verticalSegments; index += 1) {
+      const progress = index / verticalSegments
+      const taper = 1 - progress
+      // Keep the fairing predominantly conical. The shallow mid-body bow softens
+      // the profile without turning the whole upper section into a spherical cap.
+      const easedRadius = Math.max(
+        0.018,
+        radius * taper * (1 + 0.14 * Math.sin(Math.PI * progress)),
+      )
+      curve.push(new Vector2(m(easedRadius), m(-height / 2 + progress * height)))
+    }
+
+    curve.push(new Vector2(0, m(height / 2)))
+    return curve
+  }, [height, radius])
+
+  return (
+    <PartMesh
+      color={color}
+      ctx={ctx}
+      explodeOffset={axialOffset(ctx, partId)}
+      partId={partId}
+      position={[0, y(ctx, center), 0]}
+      roughness={0.34}
+    >
+      <latheGeometry args={[points, segments]} />
+    </PartMesh>
+  )
+}
+
+export function SurfaceDecal({
+  angle,
+  center,
+  ctx,
+  height,
+  partId,
+  radius,
+  texture,
+  width,
+}: {
+  angle: number
+  center: number
+  ctx: ModelContext
+  height: number
+  partId: PartId
+  radius: number
+  texture: Texture
+  width: number
+}) {
+  if (!ctx.showLivery) return null
+
+  return (
+    <PartMesh
+      alphaTest={0.04}
+      color="#ffffff"
+      ctx={ctx}
+      explodeOffset={axialOffset(ctx, partId, angle)}
+      metalness={0.02}
+      partId={partId}
+      position={radial(angle, m(radius), y(ctx, center))}
+      rotation={[0, Math.PI / 2 - angle, 0]}
+      roughness={0.5}
+      side={DoubleSide}
+      texture={texture}
+    >
+      <planeGeometry args={[m(width), m(height)]} />
+    </PartMesh>
+  )
+}
+
+export function CylindricalDecal({
+  angle,
+  center,
+  ctx,
+  height,
+  partId,
+  radius,
+  segments = 96,
+  texture,
+  thetaLength,
+}: {
+  angle: number
+  center: number
+  ctx: ModelContext
+  height: number
+  partId: PartId
+  radius: number
+  segments?: number
+  texture: Texture
+  thetaLength: number
+}) {
+  if (!ctx.showLivery) return null
+
+  return (
+    <PartMesh
+      alphaTest={0.04}
+      color="#ffffff"
+      ctx={ctx}
+      explodeOffset={axialOffset(ctx, partId, angle)}
+      metalness={0.02}
+      partId={partId}
+      position={[0, y(ctx, center), 0]}
+      roughness={0.5}
+      texture={texture}
+    >
+      <cylinderGeometry
+        args={[
+          m(radius),
+          m(radius),
+          m(height),
+          segments,
+          1,
+          true,
+          angle - thetaLength / 2,
+          thetaLength,
+        ]}
+      />
+    </PartMesh>
   )
 }
 

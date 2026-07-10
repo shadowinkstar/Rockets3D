@@ -18,6 +18,7 @@ Use this skill to work on the Rockets3D repository as an agent-operated rocket m
   `references/contribution-flow.md`. Promote the local model only after
   validation.
 - For model fields, TS/TSX profile contracts, source rules, and real-vs-concept labeling, read `references/model-contract.md`.
+- For a real-vehicle livery, a rounded fairing, a grid fin, a recovery hook, a landing leg, or any other foldable exterior hardware, read `references/surface-and-folding-components.md` before writing geometry.
 - Before declaring work complete, read `references/validation.md` and run the relevant checks.
 
 ## Hard boundaries
@@ -29,3 +30,4 @@ Use this skill to work on the Rockets3D repository as an agent-operated rocket m
 - Do not add a real rocket to the built-in library without public sources.
 - Do not present a fictional or speculative vehicle as a real rocket.
 - Keep hand-written TSX profiles available for high-quality shapes; do not force complex models into a low-fidelity data format.
+- Do not infer markings, colors, hardware orientation, or hinge axes from a vague thumbnail. Use a readable source image, record the observed pose, and model only what the image supports.

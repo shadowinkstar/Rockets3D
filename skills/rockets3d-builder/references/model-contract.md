@@ -40,6 +40,8 @@ Prefer custom TSX for visual quality. Use primitives from `src/rocket-model/prim
 
 - `CylinderPart`
 - `ConePart`
+- `OgivePart`
+- `CylindricalDecal`
 - `RadialPanel`
 - `RingBands`
 - `EngineCluster`
@@ -47,3 +49,5 @@ Prefer custom TSX for visual quality. Use primitives from `src/rocket-model/prim
 - `Nozzle`
 
 Keep `partId` values aligned with `parts`. A clickable or highlightable component should use the same `partId` as its metadata entry.
+
+For livery that must conform to an airframe, use `CylindricalDecal` or an equivalent UV-mapped curved segment rather than a flat plane. For compound exterior hardware, compose a dedicated TSX component from primitives instead of flattening it into a generic panel.
